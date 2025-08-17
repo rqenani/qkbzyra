@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: qenani-client-db
+    env: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: "/"
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: CLIENTS_DB_PATH
+        value: /var/data/clients.db
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1

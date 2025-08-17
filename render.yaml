@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: qenani-client-db
+    env: python
+    plan: free
+    autoDeploy: true
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: "/"
+    envVars:
+      - key: CLIENTS_DB_PATH
+        value: /var/data/clients.db
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
